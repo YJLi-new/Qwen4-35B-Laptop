@@ -1,0 +1,311 @@
+{
+  "name": "p5d_formal_vs_j10_official",
+  "base": "P5A-J10-ref",
+  "cand": "P5O-VR640",
+  "effects": {
+    "decode": {
+      "n_pairs": 48,
+      "n_cells": 12,
+      "cells_complete": false,
+      "ratio": 1.4688792250513598,
+      "ci_low": 1.4538744776966444,
+      "ci_high": 1.4839306206072076,
+      "per_cell": {
+        "code/2048": 1.4540151606762919,
+        "code/3584": 1.4848690661537434,
+        "code/512": 1.4891719299251602,
+        "retr/2048": 1.5448425458624135,
+        "retr/3584": 1.470700684505056,
+        "retr/512": 1.5253539194069283,
+        "tool/2048": 1.3918945362650397,
+        "tool/3584": 1.430372223017113,
+        "tool/512": 1.4431219676555274,
+        "zh/2048": 1.4777810331503394,
+        "zh/3584": 1.4752526583163494,
+        "zh/512": 1.445496543164523
+      }
+    },
+    "ttft": {
+      "n_pairs": 48,
+      "n_cells": 12,
+      "cells_complete": false,
+      "ratio": 0.6869193864596003,
+      "ci_low": 0.6823397170642197,
+      "ci_high": 0.6913016029263583,
+      "per_cell": {
+        "code/2048": 0.7082026541467177,
+        "code/3584": 0.6896595527650673,
+        "code/512": 0.7201811027933687,
+        "retr/2048": 0.6680646867129115,
+        "retr/3584": 0.6584620755200152,
+        "retr/512": 0.676432340306386,
+        "tool/2048": 0.6784453118792709,
+        "tool/3584": 0.673032130849075,
+        "tool/512": 0.7101307085301533,
+        "zh/2048": 0.6788926398278927,
+        "zh/3584": 0.6705322861040619,
+        "zh/512": 0.7144171560009125
+      }
+    },
+    "e2e": {
+      "n_pairs": 48,
+      "n_cells": 12,
+      "cells_complete": false,
+      "ratio": 0.6799955516076439,
+      "ci_low": 0.6755997712667097,
+      "ci_high": 0.6843831064683172,
+      "per_cell": {
+        "code/2048": 0.6962395934151705,
+        "code/3584": 0.6820616355705197,
+        "code/512": 0.6787837788008821,
+        "retr/2048": 0.6662990336714254,
+        "retr/3584": 0.659887594355049,
+        "retr/512": 0.6692177552418114,
+        "tool/2048": 0.6878038414154237,
+        "tool/3584": 0.6773798814845258,
+        "tool/512": 0.6960153204207564,
+        "zh/2048": 0.6775435424616575,
+        "zh/3584": 0.6746114064512451,
+        "zh/512": 0.6952578208245611
+      }
+    }
+  },
+  "p95_base_ms": 63.0,
+  "p95_cand_ms": 47.0,
+  "p95_ratio": 0.746,
+  "n_expected": 60,
+  "n_missing": 12,
+  "missing": [
+    {
+      "tag": "f1",
+      "case": "perf-scored-zh-512-0",
+      "block_invalid": true
+    },
+    {
+      "tag": "f1",
+      "case": "perf-scored-zh-2048-0",
+      "block_invalid": true
+    },
+    {
+      "tag": "f1",
+      "case": "perf-scored-zh-3584-0",
+      "block_invalid": true
+    },
+    {
+      "tag": "f1",
+      "case": "perf-scored-code-512-0",
+      "block_invalid": true
+    },
+    {
+      "tag": "f1",
+      "case": "perf-scored-code-2048-0",
+      "block_invalid": true
+    },
+    {
+      "tag": "f1",
+      "case": "perf-scored-code-3584-0",
+      "block_invalid": true
+    },
+    {
+      "tag": "f1",
+      "case": "perf-scored-tool-512-0",
+      "block_invalid": true
+    },
+    {
+      "tag": "f1",
+      "case": "perf-scored-tool-2048-0",
+      "block_invalid": true
+    },
+    {
+      "tag": "f1",
+      "case": "perf-scored-tool-3584-0",
+      "block_invalid": true
+    },
+    {
+      "tag": "f1",
+      "case": "perf-scored-retr-512-0",
+      "block_invalid": true
+    },
+    {
+      "tag": "f1",
+      "case": "perf-scored-retr-2048-0",
+      "block_invalid": true
+    },
+    {
+      "tag": "f1",
+      "case": "perf-scored-retr-3584-0",
+      "block_invalid": true
+    }
+  ],
+  "identical_outputs": 48,
+  "divergent": [],
+  "hw_6axis": {
+    "base_A": {
+      "n_sessions": 4,
+      "n_energy_valid": 4,
+      "n_smart_valid": 4,
+      "gpu_wh_per_req_mean": 0.186359,
+      "smart_read_mib_per_req_mean": 3227.2847,
+      "smart_written_mib_per_req_mean": 1.8921
+    },
+    "cand_B": {
+      "n_sessions": 4,
+      "n_energy_valid": 4,
+      "n_smart_valid": 4,
+      "gpu_wh_per_req_mean": 0.145044,
+      "smart_read_mib_per_req_mean": 40.0594,
+      "smart_written_mib_per_req_mean": 1.3122
+    }
+  },
+  "utc": "2026-12-20T23:42:27.490176+00:00",
+  "extended": false,
+  "uncertain_ci_flagged": false,
+  "blocks": {
+    "f1": [
+      {
+        "block": 0,
+        "retry": "",
+        "sessions": {
+          "A": "20261220T224034733Z-P5-P5-D-FJ10v2-P5A-J10-ref-6437d925-1",
+          "B": "20261220T224604747Z-P5-P5-D-FJ10v2-P5O-VR640-0e2c87a6-1"
+        },
+        "statuses": {
+          "A": "complete",
+          "B": "complete"
+        },
+        "effective_valid": {
+          "A": true,
+          "B": true
+        },
+        "drift_A": 0.8818,
+        "drift_B": 0.8964,
+        "drift": 0.8818,
+        "temps_within_5c": true,
+        "second_side_gate_wait_s": 0.0,
+        "second_side_cool_wait_s": 100.0,
+        "second_side_total_wait_s": 100.0,
+        "valid": false
+      },
+      {
+        "block": 0,
+        "retry": "r",
+        "sessions": {
+          "A": "20261220T225041761Z-P5-P5-D-FJ10v2-P5A-J10-ref-6437d925-1",
+          "B": "20261220T225649861Z-P5-P5-D-FJ10v2-P5O-VR640-0e2c87a6-1"
+        },
+        "statuses": {
+          "A": "complete",
+          "B": "complete"
+        },
+        "effective_valid": {
+          "A": true,
+          "B": true
+        },
+        "drift_A": 0.9441,
+        "drift_B": 0.8913,
+        "drift": 0.9441,
+        "temps_within_5c": true,
+        "second_side_gate_wait_s": 0.0,
+        "second_side_cool_wait_s": 140.0,
+        "second_side_total_wait_s": 140.0,
+        "valid": false
+      },
+      {
+        "block": 1,
+        "retry": "",
+        "sessions": {
+          "B": "20261220T230135440Z-P5-P5-D-FJ10v2-P5O-VR640-0e2c87a6-1",
+          "A": "20261220T230634548Z-P5-P5-D-FJ10v2-P5A-J10-ref-6437d925-1"
+        },
+        "statuses": {
+          "B": "complete",
+          "A": "complete"
+        },
+        "effective_valid": {
+          "B": true,
+          "A": true
+        },
+        "drift_A": 1.0292,
+        "drift_B": 1.0241,
+        "drift": 1.0292,
+        "temps_within_5c": true,
+        "second_side_gate_wait_s": 0.0,
+        "second_side_cool_wait_s": 130.0,
+        "second_side_total_wait_s": 130.0,
+        "valid": true
+      },
+      {
+        "block": 2,
+        "retry": "",
+        "sessions": {
+          "A": "20261220T231239309Z-P5-P5-D-FJ10v2-P5A-J10-ref-6437d925-1",
+          "B": "20261220T231824223Z-P5-P5-D-FJ10v2-P5O-VR640-0e2c87a6-1"
+        },
+        "statuses": {
+          "A": "complete",
+          "B": "complete"
+        },
+        "effective_valid": {
+          "A": true,
+          "B": true
+        },
+        "drift_A": 0.9923,
+        "drift_B": 0.9772,
+        "drift": 0.9923,
+        "temps_within_5c": true,
+        "second_side_gate_wait_s": 0.0,
+        "second_side_cool_wait_s": 130.0,
+        "second_side_total_wait_s": 130.0,
+        "valid": true
+      },
+      {
+        "block": 3,
+        "retry": "",
+        "sessions": {
+          "B": "20261220T232320195Z-P5-P5-D-FJ10v2-P5O-VR640-0e2c87a6-1",
+          "A": "20261220T232811596Z-P5-P5-D-FJ10v2-P5A-J10-ref-6437d925-1"
+        },
+        "statuses": {
+          "B": "complete",
+          "A": "complete"
+        },
+        "effective_valid": {
+          "B": true,
+          "A": true
+        },
+        "drift_A": 1.0192,
+        "drift_B": 0.9874,
+        "drift": 1.0192,
+        "temps_within_5c": true,
+        "second_side_gate_wait_s": 0.0,
+        "second_side_cool_wait_s": 130.0,
+        "second_side_total_wait_s": 130.0,
+        "valid": true
+      },
+      {
+        "block": 4,
+        "retry": "",
+        "sessions": {
+          "A": "20261220T233413589Z-P5-P5-D-FJ10v2-P5A-J10-ref-6437d925-1",
+          "B": "20261220T234000378Z-P5-P5-D-FJ10v2-P5O-VR640-0e2c87a6-1"
+        },
+        "statuses": {
+          "A": "complete",
+          "B": "complete"
+        },
+        "effective_valid": {
+          "A": true,
+          "B": true
+        },
+        "drift_A": 0.9017,
+        "drift_B": 0.9985,
+        "drift": 0.9017,
+        "temps_within_5c": true,
+        "second_side_gate_wait_s": 0.0,
+        "second_side_cool_wait_s": 130.0,
+        "second_side_total_wait_s": 130.0,
+        "valid": true
+      }
+    ]
+  }
+}

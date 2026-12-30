@@ -1,0 +1,84 @@
+{
+  "schema": "qwen4-opt/p5-frozen-profile/1",
+  "frozen_utc": "2026-12-21T02:24:10.220674+00:00",
+  "cell_id": "P5O-VR640-PLE-mmap",
+  "pinned": {
+    "engine": {
+      "name": "strata-q4-lite 0.1.77",
+      "path": "bin/strata/strata-q4-lite.exe",
+      "sha256": "7016d4bb7d0a38fd2f7f5debaf2d1a35c41adf48a1e8034bbea2d0531115d63c"
+    },
+    "weights": {
+      "W-B1": {
+        "path": "models/strata/Qwen4-35B-A3B-Compact.strata",
+        "bytes": 11489329152,
+        "sha256": "57bd0ebba1813cbbc0677803fe63ea35a09bb6131273da765a8a2dde979a4829"
+      },
+      "W-B2": {
+        "path": "models/strata/Qwen4-35B-A3B-PLE-Q4.gguf",
+        "bytes": 11520226288,
+        "sha256": "2d98fe1c307fa80497dfc5e10ac47afddee0154a210f420431fe51831cda2c60"
+      }
+    },
+    "frozen_profile": {
+      "path": "reports/p4/replan/M3/profile/expert-profile.bin",
+      "sha256": "aee13cf003f3a969048150ce22715a876733747fca9c3de226d62b9f4e989344"
+    },
+    "bstar": {
+      "path": "configs/p3/bstar.json",
+      "config_hash": "66307955a6ec19a3abf0a98848da0d95d90d505b260e8582e7f64c4728bb54e3"
+    },
+    "perf_set": {
+      "seqs": "cases/perf/perf_seqs.jsonl",
+      "manifest": "cases/perf/perf_manifest.json",
+      "manifest_sha256": "9a5c56e81280e00622ec43b17684fdfe71f98c83f89eeac7d80fa07435425ce9"
+    }
+  },
+  "base_logical": {
+    "max_ctx": 4096,
+    "kv_init_cells": null,
+    "chunk": 64,
+    "kv": "fp16",
+    "vram_reserve_mib": 1024,
+    "gpu_expert_budget_mib": null,
+    "ram_budget_mib": 2048,
+    "ring_slots": 512,
+    "ple_io": "direct",
+    "counters": false
+  },
+  "cell": {
+    "id": "P5O-VR640-PLE-mmap",
+    "stage": "P5-OPT2",
+    "role": "Lossless 4K zero-SSD champion upgrade: P5O-VR640 (vram_reserve_mib=640, noncard_mib=4611.7 MiB) + ple_io=mmap + tight ram_budget_mib=4864 for extra commit headroom",
+    "conditional": null,
+    "logical": {
+      "max_ctx": 4096,
+      "kv": "fp16",
+      "chunk": 512,
+      "vram_reserve_mib": 640,
+      "ram_budget_mib": 4864,
+      "ring_slots": 512,
+      "ple_io": "mmap"
+    },
+    "args": {
+      "--usage-swaps": "64"
+    },
+    "use_frozen_profile": true,
+    "env": {},
+    "expect_no_file_tier": true,
+    "expect_bw_q4": false,
+    "expect_bw_mode": null,
+    "expect_host_stage": false,
+    "expect_lru": false,
+    "lossless_vs_c512": true,
+    "allow_spec": false,
+    "spec": null
+  },
+  "profile_rel": "expert-profile.bin",
+  "profile_sha256": "aee13cf003f3a969048150ce22715a876733747fca9c3de226d62b9f4e989344",
+  "role_tier": "OPTIONAL_MMAP_VARIANT_4K",
+  "verified_evidence": {
+    "screen_run_id": "20261220T205619195Z-P5-P5-OPT2b-P5O-VR640-PLE-mmap-cee57e18-1",
+    "note": "36.88 GM, 0.0935 Wh/req, EXACT 13/13, PLE=mapped, +130 MiB process commit vs P5O-VR640"
+  }
+}

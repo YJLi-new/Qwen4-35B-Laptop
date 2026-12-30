@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="214" viewBox="0 0 860 214" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="Decode speed and time to first token for B*, J10 and P5O-VR640">
+<text x="10" y="24" font-size="15" font-weight="600" fill="#efefef">Decode speed</text>
+<text x="10" y="44" font-size="12" fill="#9c9c9c">tokens per second, median · higher is better</text>
+<line x1="160" y1="60" x2="160" y2="166" stroke="#474747" stroke-width="1"/>
+<text x="150" y="79" text-anchor="end" font-size="13" font-weight="400" fill="#efefef">B*</text>
+<text x="150" y="92" text-anchor="end" font-size="11" fill="#9c9c9c">old default</text>
+<path d="M160.0,70.0 h45.0 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-45.0 z" fill="#5a5a5a"/>
+<text x="217.0" y="85" font-size="13" font-weight="400" fill="#efefef">9.8</text>
+<text x="150" y="115" text-anchor="end" font-size="13" font-weight="400" fill="#efefef">J10</text>
+<text x="150" y="128" text-anchor="end" font-size="11" fill="#9c9c9c">P4 best</text>
+<path d="M160.0,106.0 h113.2 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-113.2 z" fill="#5a5a5a"/>
+<text x="285.1" y="121" font-size="13" font-weight="400" fill="#efefef">23.4</text>
+<text x="150" y="151" text-anchor="end" font-size="13" font-weight="600" fill="#efefef">P5O-VR640</text>
+<text x="150" y="164" text-anchor="end" font-size="11" fill="#9c9c9c">P5, new</text>
+<path d="M160.0,142.0 h168.6 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-168.6 z" fill="#338ced"/>
+<text x="340.6" y="157" font-size="13" font-weight="600" fill="#efefef">34.5</text>
+<text x="440" y="24" font-size="15" font-weight="600" fill="#efefef">Time to first token</text>
+<text x="440" y="44" font-size="12" fill="#9c9c9c">seconds, median · lower is better</text>
+<line x1="590" y1="60" x2="590" y2="166" stroke="#474747" stroke-width="1"/>
+<text x="580" y="79" text-anchor="end" font-size="13" font-weight="400" fill="#efefef">B*</text>
+<text x="580" y="92" text-anchor="end" font-size="11" fill="#9c9c9c">old default</text>
+<path d="M590.0,70.0 h181.4 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-181.4 z" fill="#5a5a5a"/>
+<text x="783.4" y="85" font-size="13" font-weight="400" fill="#efefef">51.0</text>
+<text x="580" y="115" text-anchor="end" font-size="13" font-weight="400" fill="#efefef">J10</text>
+<text x="580" y="128" text-anchor="end" font-size="11" fill="#9c9c9c">P4 best</text>
+<path d="M590.0,106.0 h23.3 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-23.3 z" fill="#5a5a5a"/>
+<text x="625.3" y="121" font-size="13" font-weight="400" fill="#efefef">7.5</text>
+<text x="580" y="151" text-anchor="end" font-size="13" font-weight="600" fill="#efefef">P5O-VR640</text>
+<text x="580" y="164" text-anchor="end" font-size="11" fill="#9c9c9c">P5, new</text>
+<path d="M590.0,142.0 h14.9 a4,4 0 0 1 4,4 v12.0 a4,4 0 0 1 -4,4 h-14.9 z" fill="#338ced"/>
+<text x="616.9" y="157" font-size="13" font-weight="600" fill="#efefef">5.2</text>
+<text x="10" y="200" font-size="11" fill="#9c9c9c">Medians of cooled AB/BA paired runs (vs B*: 60 pairs, vs J10: 48 pairs) · prompts of 512 to 3,584 tokens · RTX 5070 Laptop 8 GB</text>
+</svg>

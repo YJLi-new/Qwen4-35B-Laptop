@@ -1,0 +1,133 @@
+{
+  "schema": "qwen4-opt/p5-freeze-manifest/1",
+  "frozen_utc": "2026-12-21T02:24:10.220674+00:00",
+  "freeze_dir": "E:\\qwen4-opt\\reports\\p5\\freeze\\20261221T022410Z",
+  "champion_cell_id": "P5O-VR640",
+  "pinned_engine": {
+    "name": "strata-q4-lite 0.1.77",
+    "path": "bin/strata/strata-q4-lite.exe",
+    "sha256": "7016d4bb7d0a38fd2f7f5debaf2d1a35c41adf48a1e8034bbea2d0531115d63c",
+    "expected_sha256": "7016d4bb7d0a38fd2f7f5debaf2d1a35c41adf48a1e8034bbea2d0531115d63c"
+  },
+  "pinned_weights": {
+    "W-B1": {
+      "path": "models/strata/Qwen4-35B-A3B-Compact.strata",
+      "bytes": 11489329152,
+      "sha256": "57bd0ebba1813cbbc0677803fe63ea35a09bb6131273da765a8a2dde979a4829"
+    },
+    "W-B2": {
+      "path": "models/strata/Qwen4-35B-A3B-PLE-Q4.gguf",
+      "bytes": 11520226288,
+      "sha256": "2d98fe1c307fa80497dfc5e10ac47afddee0154a210f420431fe51831cda2c60"
+    },
+    "MTP_P5": {
+      "filename": "Qwen4-35B-A3B-MTP-ptq-e45bb9529f2e.strata",
+      "path": "models/strata/Qwen4-35B-A3B-MTP-ptq-e45bb9529f2e.strata",
+      "bytes": 375226368,
+      "sha256": "33251c4b0d37c7f1daae070c85d27636310a097a7353f5595f6e9114a4632248",
+      "repo": "strata-engine/Qwen4-35B-A3B-Strata",
+      "commit": "7075570aadec5c33168c9295521d032bc2b83c48",
+      "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata/resolve/7075570aadec5c33168c9295521d032bc2b83c48/Qwen4-35B-A3B-MTP-ptq-e45bb9529f2e.strata",
+      "downloaded_utc": "2026-12-20T19:30:39.177213+00:00",
+      "verified": true
+    },
+    "dflash2_status": "NOT_AVAILABLE_OFFICIAL_REPO"
+  },
+  "files": {
+    "expert-profile.bin": {
+      "bytes": 40984,
+      "sha256": "aee13cf003f3a969048150ce22715a876733747fca9c3de226d62b9f4e989344"
+    },
+    "P5O-VR640.json": {
+      "bytes": 3042,
+      "sha256": "950443b6c35cf43f0d70eb4370ff320b4dce4637fdf31c52344283393867d4eb"
+    },
+    "P5O-VR640-PLE-mmap.json": {
+      "bytes": 2836,
+      "sha256": "a385f4d4102d9480ba180b08d69e10ccfece4deaaf7a6bf9a28d844f952ceb1f"
+    },
+    "P5D-CTX-8K.json": {
+      "bytes": 2860,
+      "sha256": "0109f9d693cb5d386160e3636b9f03230435d550438953dbdfe28b095276576b"
+    },
+    "Bstar_rollback.json": {
+      "bytes": 1065,
+      "sha256": "568950529ececc2e53495a62416a61efd8cdd4c3d892dd4e833c40000c946ee5"
+    }
+  },
+  "evidence_pointers": {
+    "P5-D-PR2": {
+      "report": "reports/p5/p5d_prefix_reuse.json",
+      "run_id": "20261220T210252700Z-P5-P5-D-PR2-P5O-VR640-0e2c87a6-1",
+      "pass": true,
+      "post_cancel_full_recompute_bug": false
+    },
+    "P5-D-FJ10v2": {
+      "report": "reports/p5/p5d_formal_vs_j10_official.json",
+      "valid_blocks": 4,
+      "n_pairs": 48,
+      "decode_ratio": 1.4688792250513598,
+      "ttft_ratio": 0.6869193864596003,
+      "e2e_ratio": 0.6799955516076439,
+      "identical_outputs": 48,
+      "runs": [
+        {
+          "B": "20261220T230135440Z-P5-P5-D-FJ10v2-P5O-VR640-0e2c87a6-1",
+          "A": "20261220T230634548Z-P5-P5-D-FJ10v2-P5A-J10-ref-6437d925-1"
+        },
+        {
+          "A": "20261220T231239309Z-P5-P5-D-FJ10v2-P5A-J10-ref-6437d925-1",
+          "B": "20261220T231824223Z-P5-P5-D-FJ10v2-P5O-VR640-0e2c87a6-1"
+        },
+        {
+          "B": "20261220T232320195Z-P5-P5-D-FJ10v2-P5O-VR640-0e2c87a6-1",
+          "A": "20261220T232811596Z-P5-P5-D-FJ10v2-P5A-J10-ref-6437d925-1"
+        },
+        {
+          "A": "20261220T233413589Z-P5-P5-D-FJ10v2-P5A-J10-ref-6437d925-1",
+          "B": "20261220T234000378Z-P5-P5-D-FJ10v2-P5O-VR640-0e2c87a6-1"
+        }
+      ]
+    },
+    "P5-D-FBstar": {
+      "report": "reports/p5/p5d_formal_vs_bstar_official.json",
+      "valid_blocks": 5,
+      "n_pairs": 60,
+      "decode_ratio": 3.6216815157663635,
+      "ttft_ratio": 0.10349146732668647,
+      "e2e_ratio": 0.14941623676553828,
+      "identical_outputs": 31,
+      "runs": [
+        {
+          "A": "20261221T000639142Z-P5-P5-D-FBstar-P5B-Bstar-ref-70159b1a-1",
+          "B": "20261221T002302848Z-P5-P5-D-FBstar-P5O-VR640-0e2c87a6-1"
+        },
+        {
+          "B": "20261221T002723434Z-P5-P5-D-FBstar-P5O-VR640-0e2c87a6-1",
+          "A": "20261221T003201988Z-P5-P5-D-FBstar-P5B-Bstar-ref-70159b1a-1"
+        },
+        {
+          "A": "20261221T004905893Z-P5-P5-D-FBstar-P5B-Bstar-ref-70159b1a-1",
+          "B": "20261221T010539467Z-P5-P5-D-FBstar-P5O-VR640-0e2c87a6-1"
+        },
+        {
+          "B": "20261221T010953657Z-P5-P5-D-FBstar-P5O-VR640-0e2c87a6-1",
+          "A": "20261221T011414685Z-P5-P5-D-FBstar-P5B-Bstar-ref-70159b1a-1"
+        },
+        {
+          "A": "20261221T013050692Z-P5-P5-D-FBstar-P5B-Bstar-ref-70159b1a-1",
+          "B": "20261221T014708700Z-P5-P5-D-FBstar-P5O-VR640-0e2c87a6-1"
+        }
+      ]
+    },
+    "P5-D-G2": {
+      "report": "reports/p5/p5d_g2_official.json",
+      "run_id": "20261221T015018292Z-P5-P5-D-G2-P5O-VR640-0e2c87a6-1",
+      "verdict": "PASS",
+      "duration_s": 1917.0,
+      "n_rounds": 16,
+      "n_scored": 192,
+      "anchor_same_output": true
+    }
+  }
+}
