@@ -1,6 +1,6 @@
 <div align="center">
 
-# qwen4-opt
+# Run Qwen4-35B on Your Laptop
 
 **Qwen4-35B-A3B at 34.5 tokens/s on an 8 GB laptop GPU, with no SSD reads during generation**
 

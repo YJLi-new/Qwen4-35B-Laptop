@@ -1,6 +1,6 @@
 <div align="center">
 
-# qwen4-opt
+# Run Qwen4-35B on Your Laptop
 
 **8 GB 笔记本显卡跑 Qwen4-35B-A3B：每秒 34.5 个 token，生成时不读 SSD**
 
