@@ -435,6 +435,31 @@
   "usage_profile_sha256": "aee13cf003f3a969048150ce22715a876733747fca9c3de226d62b9f4e989344",
   "env": {}
  },
+ "B-p5-vr1024-4k": {
+  "path": "B",
+  "max_ctx": 4096,
+  "_doc": "P5A-NF-G1 for desktops needing more GPU headroom. Same 4K settings as daily with 1024 MiB reserved instead of 640. Requires all experts in GPU or pinned RAM.",
+  "expect_no_file_tier": true,
+  "args": [
+   "--device", "0",
+   "--max-ctx", "4096",
+   "--chunk", "512",
+   "--parallel", "1",
+   "--kv", "fp16",
+   "--elastic", "on",
+   "--kv-init-cells", "4096",
+   "--vram-reserve-mib", "1024",
+   "--ram-budget-mib", "5120",
+   "--ring-slots", "512",
+   "--ple-io", "direct",
+   "--expert-order", "strp",
+   "--usage-swaps", "64",
+   "--usage-profile", "{USAGE_PROFILE}"
+  ],
+  "usage_profile_source": "reports/p5/freeze/20261221T022410Z/expert-profile.bin",
+  "usage_profile_sha256": "aee13cf003f3a969048150ce22715a876733747fca9c3de226d62b9f4e989344",
+  "env": {}
+ },
  "B-p5-daily-mmap-4k": {
   "path": "B",
   "max_ctx": 4096,

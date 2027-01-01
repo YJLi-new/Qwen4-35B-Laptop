@@ -33,7 +33,7 @@ Paired comparisons, with 95% intervals from a 10,000-sample clustered bootstrap:
 - **vs B\***: decode **3.62×** faster [3.55, 3.69], first token 9.7× sooner, end to end 6.7× faster. P5O-VR640 won all 60 pairs.
 - **vs J10**: decode **1.47×** faster [1.45, 1.48], first token 31% sooner, end to end 32% faster. It won all 48 pairs, and every greedy output was identical token for token.
 
-**Stability.** A 32-minute continuous run (16 rounds, 192 requests) passed every G2 check. With 512-token prompts the first token came in 1.33 s, decoding ran at 34.0 tok/s, and the p95 gap was 47 ms. The first and last rounds stayed within the drift limit and gave the same anchor output. The whole run read 1.19 GiB from the drive.
+**Stability.** A 32-minute continuous run (16 rounds, 192 requests) passed every G2 check. With 512-token prompts the first token came in 1.33 s, decoding ran at 34.0 tok/s, and the p95 gap was 47 ms. The first and last rounds stayed within the drift limit and gave the same anchor output. During the 32-minute scoring window, physical NVMe SMART reads totaled 1.19 GiB (6.3 MiB/request, zero file-tier expert reads; cold model load reads ~10.5 GiB once at startup).
 
 **Multi-turn chat.** Prefix caching cut time to first token from 1.38 s on turn 1 to 0.66 s on turn 4. After a cancelled request, the next turn still reused 1,161 cached tokens.
 
@@ -75,7 +75,7 @@ strata-q4-lite --model Qwen4-35B-A3B-Compact.strata --ple-gguf Qwen4-35B-A3B-PLE
 
 The process peaks at about 12.5 GiB of committed memory. Start it with system commit at or below about 50%: during the benchmarks, peak commit reached roughly 90% of the limit on this 24 GB machine.
 
-[`configs/profiles.json`](configs/profiles.json) lists the other profiles: `B-p5-ctx-8k` (8K context, 31.4 tok/s, nothing on the SSD), `B-j10-4k` (less RAM, 24 tok/s) and `B-star-4k` (the old default, kept for rollback).
+[`configs/profiles.json`](configs/profiles.json) lists the ready-to-run profiles: `B-p5-daily-4k` (`P5O-VR640` above, fastest when desktop GPU load is light), `B-p5-vr1024-4k` (same zero-SSD 4K setup with `--vram-reserve-mib 1024` for active multi-app desktops), `B-p5-daily-mmap-4k` (read-only `mmap` PLE, 0.0935 Wh/req), `B-p5-ctx-8k` (8K context, 31.4 tok/s, zero experts on SSD), `B-j10-4k` (4 GiB RAM budget, 23.4 tok/s) and `B-star-4k` (the conservative rollback baseline).
 
 ## How it was measured
 
@@ -86,9 +86,9 @@ The process peaks at about 12.5 GiB of committed memory. Start it with system co
 
 ## Status and limits
 
-- The launcher still defaults to B\*. The live HTTP smoke test of P5O-VR640 was postponed because desktop apps were using too much memory at the time, and switching the default waits for it.
+- **Desktop VRAM headroom (2026-12-30 live HTTP check).** With other desktop GPU apps active concurrently, the 640 MiB reserve profile (`B-p5-daily-4k`) tripped our 416 MiB soft VRAM reserve guard during generation (394 MiB free), whereas `B-p5-vr1024-4k` (1,024 MiB VRAM reserve, still zero experts on SSD) completed the loopback HTTP suite cleanly (516 MiB minimum free VRAM, 26.2 tok/s post-cancel vs `J10` 21.2 tok/s). Use `B-p5-vr1024-4k` alongside active desktop apps and `B-p5-daily-4k` when desktop VRAM load is light; the launcher keeps `B-star-4k` as its conservative fallback default.
 - P5O-VR640 matches J10 token for token. Compared with B\*, the larger prefill chunk changes the numerics: 31 of 60 greedy outputs are identical, and the top-K KL lower bound is 0.10. This difference was reviewed and accepted when J10 was adopted.
-- Speculative decoding with the official MTP draft model is blocked. A regression in engine 0.1.77 (upstream commit `57ff6341`) loads a 203 MiB fp32 trunk, which is projected to push memory past the 92% hard limit. It has not been measured.
+- **MTP speculative decoding patches.** Stock `strata-q4-lite` 0.1.77 leaves `I.use_q8_trunk` uninitialized in `Q4Mtp::load`, allocating a 203 MiB fp32 trunk instead of the 54 MiB `Q8_G64` trunk and pushing projected commit past the 92% limit on 24 GB RAM. Two source patches in [`patches/`](patches) fix Q8 trunk initialization (−97 MiB reserve) and host FP16 round-to-nearest-even scale conversion (0 errors across 126,975 boundary values, compiled for Blackwell `sm_120`/`sm_120a`); linking a full Windows binary and end-to-end MTP benchmarking remain next steps.
 - A variant with 32 swaps per round scored slightly higher in screening (geometric mean 37.18 vs 36.89) but has not had a formal paired run.
 - The sealed blind test set has not been opened yet.
 
@@ -100,5 +100,6 @@ The process peaks at about 12.5 GiB of committed memory. Start it with system co
 | [`configs/frozen-p5/`](configs/frozen-p5) | The frozen P5O-VR640 config, the expert-usage profile it loads, the 8K and mmap variants, and the B\* rollback |
 | [`configs/profiles.json`](configs/profiles.json) | Every launcher profile with its exact engine flags |
 | [`assets/`](assets) | Charts |
+| [`patches/`](patches) | Source patches for Blackwell `sm_120` MTP Q8 trunk initialization and host FP16 RNE scale rounding |
 
 Paths inside the JSON files refer to the original working tree. Model weights, the engine binary, benchmark prompts and raw run logs are not included.

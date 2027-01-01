@@ -1,0 +1,51 @@
+diff --git a/engine/src/q4lite/q4_mtp_bw.cu b/engine/src/q4lite/q4_mtp_bw.cu
+--- a/engine/src/q4lite/q4_mtp_bw.cu
++++ b/engine/src/q4lite/q4_mtp_bw.cu
+@@ -1,10 +1,10 @@
+ // src/q4lite/q4_mtp_bw.cu - Blackwell sm_120 Q8_G64 MTP Trunk GEMV & Q4_G64 Shortlist Draft Head.
+ #include "q4_mtp_bw.hpp"
+ #include "q4_bw.hpp"
++#include "strata/quant/fp16.hpp"
+ 
+ #include <algorithm>
+ #include <cmath>
+-#include <cstring>
+ #include <vector>
+ 
+ #if !defined(STRATA_USE_HIP)
+@@ -34,26 +34,6 @@
+ #endif
+ }
+ 
+-__host__ __device__ __forceinline__ uint16_t host_f32_to_f16(float f) {
+-#if defined(__CUDA_ARCH__)
+-    return __half_as_ushort(__float2half_rn(f));
+-#else
+-    uint32_t bits;
+-    std::memcpy(&bits, &f, 4);
+-    const uint32_t sign = (bits >> 16) & 0x8000u;
+-    int exp = static_cast<int>((bits >> 23) & 0xFFu) - 127 + 15;
+-    uint32_t mant = bits & 0x7FFFFFu;
+-    if (exp <= 0) {
+-        if (exp < -10) return static_cast<uint16_t>(sign);
+-        mant |= 0x800000u;
+-        const uint32_t shift = static_cast<uint32_t>(14 - exp);
+-        return static_cast<uint16_t>(sign | ((mant + (1u << (shift - 1))) >> shift));
+-    }
+-    if (exp >= 31) return static_cast<uint16_t>(sign | 0x7BFFu);
+-    return static_cast<uint16_t>(sign | (static_cast<uint32_t>(exp) << 10) | ((mant + 0x1000u) >> 13));
+-#endif
+-}
+-
+ // Weight-reusing multi-row W8A32 Q8_G64 GEMV: Grid (ceil(rows / 4), ceil(N / BN)), Block 128 (4 warps, 1 warp/row).
+ // Keeps activations in full FP32 (ZERO activation quantization drift -> preserves full 0.926/0.715 MTP acceptance!)
+ // while streaming Q8_G64 weights (54 MiB vs 203 MiB FP32 = 3.8x less memory bandwidth!) with 2 groups/warp step.
+@@ -311,7 +291,7 @@
+             for (int i = 0; i < 64; ++i) am = std::max(am, std::fabs(wg[i]));
+             const float scale = am > 0.0f ? (am / 127.0f) : 0.0f;
+             const float inv = am > 0.0f ? (127.0f / am) : 0.0f;
+-            sr[g] = host_f32_to_f16(scale);
++            sr[g] = strata::quant::fp32_to_fp16(scale);
+             int8_t* qg = qr + g * 64;
+             for (int i = 0; i < 64; ++i) {
+                 int qi = static_cast<int>(std::nearbyint(wg[i] * inv));
